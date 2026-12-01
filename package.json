@@ -1,0 +1,43 @@
+{
+  "name": "dsh-2d-desktop-pet",
+  "version": "2.17.4",
+  "description": "2D 窗口桌宠：把 Mesh Avatar Studio 生成的插画虚拟形象变成透明、同层、可拖动、可吸附跟随的真实桌面窗口，并在 DSH 侧边栏提供完整的功能面板。",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.png",
+    "pet",
+    "tools",
+    "scripts",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "keywords": ["dsh", "desktop-pet", "avatar", "electron", "桌宠"],
+  "license": "MIT",
+  "author": "FDE-fast",
+  "homepage": "https://github.com/FDE-fast/dsh-2d-desktop-pet#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FDE-fast/dsh-2d-desktop-pet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FDE-fast/dsh-2d-desktop-pet/issues"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

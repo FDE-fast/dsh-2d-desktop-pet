@@ -1,0 +1,18 @@
+# Runtime user data: never commit it. The plugin recreates these files locally.
+pet/settings.json
+pet/hidden.json
+pet/names.json
+
+# Downloaded / installed at run time
+node_modules/
+electron/
+pydeps/
+.pydeps/
+wheels/
+
+# Python bytecode, editor and OS noise
+**/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log

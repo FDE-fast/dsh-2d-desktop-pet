@@ -1,0 +1,7 @@
+{
+  "name": "dsh-2d-desktop-pet-shell",
+  "version": "1.9.0",
+  "private": true,
+  "main": "main.js",
+  "description": "Electron shell that shows a Mesh Avatar Studio avatar as a transparent, always-on-top desktop window."
+}

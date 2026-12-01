@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>桌宠大小</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; height: 100vh; background: #1b1e26; color: #e8eaf0;
+    font: 12px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif;
+    display: flex; flex-direction: column; user-select: none;
+  }
+  header {
+    -webkit-app-region: drag;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px 6px; color: #9aa3b5; letter-spacing: .3px;
+  }
+  header button {
+    -webkit-app-region: no-drag;
+    width: 20px; height: 20px; border: 0; border-radius: 5px; cursor: pointer;
+    background: #2b3040; color: #cfd4e0; font-size: 13px; line-height: 1;
+  }
+  header button:hover { background: #3a4154; }
+  main { padding: 0 12px 10px; display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  input[type=range] {
+    -webkit-app-region: no-drag;
+    flex: 1; height: 22px; accent-color: #4d8dff; cursor: pointer;
+  }
+  .value { min-width: 74px; text-align: right; font-variant-numeric: tabular-nums; color: #cfd4e0; }
+  .actions { display: flex; gap: 8px; }
+  button.act {
+    -webkit-app-region: no-drag;
+    flex: 1; padding: 6px 10px; border: 0; border-radius: 6px; cursor: pointer;
+    background: #2b3040; color: #dfe4ee; font-size: 12px;
+  }
+  button.act:hover { background: #3a4154; }
+  button.act.primary { background: #2f5fd0; color: #fff; }
+  button.act.primary:hover { background: #3a6de0; }
+</style>
+</head>
+<body>
+  <header>
+    <span>桌宠大小</span>
+    <button id="close" title="关闭">×</button>
+  </header>
+  <main>
+    <div class="row">
+      <input id="slider" type="range" min="180" max="900" step="1" value="350">
+      <span class="value" id="value">350 px</span>
+    </div>
+    <div class="actions">
+      <button class="act primary" id="reset">还原默认</button>
+      <button class="act" id="half">一半</button>
+    </div>
+  </main>
+<script>
+  const slider = document.getElementById('slider');
+  const value = document.getElementById('value');
+  const show = (height) => { value.textContent = `${Math.round(height)} px`; };
+  let applying = false;
+
+  window.petSize.get().then(({ height, min, max }) => {
+    slider.min = min; slider.max = max; slider.value = height; show(height);
+  });
+
+  slider.addEventListener('input', () => {
+    applying = true;
+    window.petSize.set(Number(slider.value));
+    show(slider.value);
+    requestAnimationFrame(() => { applying = false; });
+  });
+
+  window.petSize.onChanged(({ height }) => {
+    if (applying) return;              // do not fight the user's own drag
+    slider.value = height; show(height);
+  });
+
+  document.getElementById('reset').onclick = () => window.petSize.reset();
+  document.getElementById('half').onclick = () => {
+    const half = Math.round(Number(slider.value) / 2);
+    slider.value = half;
+    window.petSize.set(half);
+    show(half);
+  };
+  document.getElementById('close').onclick = () => window.petSize.close();
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.petSize.close(); });
+</script>
+</body>
+</html>

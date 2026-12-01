@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "2D Desktop Pet",
+    "description": "Turns an illustration avatar into a real desktop window: transparent, frameless, draggable, edge-snapping, follows other windows, lip-syncs to your microphone. A sidebar panel starts and stops it, sets the size, and toggles microphone and layer sharing.",
+    "detail": "docs/DETAIL.md"
+  }
+}
